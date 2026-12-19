@@ -1,0 +1,79 @@
+﻿Field,ID,Type (Type),default,en-us,ka-ge
+Description,2,Text,,"Audio Visualiser Video Maker by Grouvya! turns any .mp3 or .wav track into a stunning, audio-reactive music video in seconds. Drop your audio file and let the built-in offline Audio AI analyze its tempo (BPM), bass energy, and mood to generate a brand-new abstract visualization every time.
+
+Key Features:
+- 13 Generative Visual Engines: 8 fluid 2D engines plus 5 GPU WebGL2 shaders (including 3D Audio Terrain Flyover, 3D Reflective Monolith, and a live Custom GLSL Shader Editor).
+- Integrated Offline Audio AI: Automatically analyzes BPM, energy, and bass balance, or accepts an optional vibe prompt.
+- Full HD, Vertical & 4K MP4 Export: Export MP4 (H.264 + AAC) videos in 16:9 1080p, 9:16 TikTok/Reels, 1:1 Square, or 16:9 4K UHD at 30 or 60 FPS.
+- Track Info, Resizable Album Art & PC Fonts: Auto-reads MP3 ID3v2 tags, lets you resize album art (50%-180%), match colors from your cover art, and use any installed Windows PC font.
+- Synced Lyrics & Tap-to-Sync: Load .lrc files or stamp timestamps live and export .lrc.
+- Custom Backgrounds & Multi-Social Links: Add photos/videos behind the visualizer and stack unlimited social handles with vector icons.
+- Live Mic, System Audio & OBS Pop-Out: Capture live audio and open a clean broadcast window for OBS Studio or TikTok Live Studio.","Audio Visualiser Video Maker (Grouvya!) წამებში აქცევს ნებისმიერ .mp3 ან .wav ტრეკს მუსიკაზე რეაგირებად აბსტრაქტულ ვიდეოდ. ჩააგდეთ აუდიო ფაილი და ჩაშენებული ლოკალური AI ავტომატურად გააანალიზებს ტემპს (BPM), ბასსა და განწყობას.
+
+ძირითადი შესაძლებლობები:
+- 13 გენერაციული ვიზუალური ძრავა: 8 2D სტილი + 5 GPU WebGL2 შეიდერი (3D აუდიო ლანდშაფტი, 3D მონოლითი და მორგებული GLSL რედაქტორი).
+- ლოკალური აუდიო AI: ავტომატურად არჩევს სტილს მუსიკის მიხედვით ან ტექსტური მინიშნებით.
+- Full HD, 9:16 და 4K MP4 ექსპორტი: 16:9 1080p, 9:16 TikTok/Reels, 1:1 კვადრატი და 4K UHD 30/60 FPS-ში.
+- ტრეკის ინფო, ქავერის ზომა და PC შრიფტები: ID3 ტეგების წაკითხვა, ქავერის ზომა (50%-180%) და Windows-ის ნებისმიერი შრიფტი.
+- სინქრონული ტექსტი (.lrc) და Tap-to-Sync: .lrc ფაილები და რეალურ დროში ტექსტის სინქრონიზაცია.
+- ფონის სურათი/ვიდეო და სოციალური ბმულები: ფონის დამატება Blur/Dim ეფექტებით და შეუზღუდავი სოციალური ბმულები.
+- Live მიკროფონი, სისტემური აუდიო და OBS ფანჯარა: რეალურ დროში რეაქცია და სუფთა Broadcast ფანჯარა."
+ReleaseNotes,3,Text,,"Initial release with 13 audio-reactive visual engines, 3D WebGL2 shaders, offline AI Director, 1080p/4K & 9:16 MP4 export, custom PC fonts, Tap-to-Sync lyrics, multi-account social overlays, and English/Georgian UI.","პირველი ვერსია: 13 ვიზუალური ძრავა, 3D WebGL2 შეიდერები, ლოკალური AI დირექტორი, 1080p/4K და 9:16 MP4 ექსპორტი, PC შრიფტები, Tap-to-Sync ტექსტი, სოციალური ბმულები და ქართული/ინგლისური ინტერფეისი."
+Title,4,Text,,"Audio Visualiser Video Maker","Audio Visualiser Video Maker"
+ShortTitle,5,Text,,"Audio Visualiser","აუდიო ვიზუალიზატორი"
+SortTitle,6,Text,,"Audio Visualiser Video Maker","Audio Visualiser Video Maker"
+VoiceTitle,7,Text,,,
+ShortDescription,8,Text,,"Turn any MP3 or WAV into a randomized Full HD / 4K abstract audio-reactive music video with integrated AI, custom fonts, album art, synced lyrics, and social links.","გადააქციეთ ნებისმიერი MP3 ან WAV ფაილი შემთხვევით Full HD / 4K აბსტრაქტულ მუსიკალურ ვიდეოდ ინტეგრირებული AI-ით, შრიფტებით, ქავერით, ტექსტით და სოციალური ბმულებით."
+DevStudio,9,Text,,"Grouvya!","Grouvya!"
+CopyrightTrademarkInformation,12,Text,,"Copyright © 2026 Grouvya!","Copyright © 2026 Grouvya!"
+AdditionalLicenseTerms,13,Text,,,
+OverrideLogosForWin10,603,True/False,,"False","False"
+Feature1,700,Text,,"13 generative audio-reactive visual engines (8 2D engines and 5 GPU WebGL2 shaders)","13 გენერაციული აუდიო-რეაქტიული ვიზუალური ძრავა (8 2D და 5 GPU WebGL2 შეიდერი)"
+Feature2,701,Text,,"3D WebGL2 scenes (3D Audio Terrain Flyover & 3D Reflective Monolith) + Custom GLSL Editor","3D WebGL2 სცენები (3D ლანდშაფტი და 3D მონოლითი) + მორგებული GLSL რედაქტორი"
+Feature3,702,Text,,"Built-in offline Audio AI that analyzes BPM, energy, and mood to randomize visuals","ჩაშენებული ლოკალური აუდიო AI, რომელიც აანალიზებს BPM-ს, ენერგიას და განწყობას"
+Feature4,703,Text,,"Optional AI vibe prompt with local Ollama support and lockable Engine/Palette/Layout","AI სტილის მინიშნება (Ollama მხარდაჭერით) და სტილის/პალიტრის/განლაგების ჩაკეტვა"
+Feature5,704,Text,,"Full HD (1920x1080), 9:16 Vertical, 1:1 Square, and 4K UHD MP4 export at 30/60 FPS","Full HD (1920x1080), 9:16 TikTok/Reels, 1:1 კვადრატი და 4K UHD MP4 ექსპორტი"
+Feature6,705,Text,,"Export full songs or 15s, 30s, and 60s hook clips with Intro/Outro fades and Batch Queue","სრული ტრეკის ან 15/30/60 წამიანი კლიპების ექსპორტი Intro/Outro ფეიდით და Batch რიგით"
+Feature7,706,Text,,"Automatic MP3 ID3v2 tag reader for Song Title, Artist Title, and embedded Album Art","MP3 ID3v2 ტეგების ავტომატური წაკითხვა (სათაური, არტისტი, ალბომის ქავერი)"
+Feature8,707,Text,,"Resizable Album Art (50%-180%), cover color extraction, and drag-and-drop positioning","ქავერის ზომის რეგულირება (50%-180%), ფერების შეხამება და ეკრანზე გადაადგილება"
+Feature9,708,Text,,"Use any installed Windows PC font or upload custom .ttf, .otf, .woff, and .woff2 files","Windows-ის ნებისმიერი შრიფტის არჩევა ან .ttf/.otf/.woff/.woff2 ფაილის ატვირთვა"
+Feature10,709,Text,,"Custom background photo or looping video support with live Blur, Dim, and beat-zoom","ფონის სურათის ან ვიდეოს დამატება Blur, Dim და ბიტ-ზუმის კონტროლით"
+Feature11,710,Text,,"Synced lyrics (.lrc) display with built-in Tap-to-Sync timestamping and .lrc export","სინქრონული ტექსტი (.lrc), ჩაშენებული Tap-to-Sync რედაქტორი და .lrc ექსპორტი"
+Feature12,711,Text,,"Unlimited social media handles and links with crisp vector platform icons","შეუზღუდავი სოციალური ქსელის ბმულები და სახელები ვექტორული იკონებით"
+Feature13,712,Text,,"Live Microphone and Desktop System Audio capture + clean Pop-Out window for OBS","მიკროფონისა და სისტემური აუდიოს Live რეჟიმი + სუფთა Pop-Out ფანჯარა OBS-სთვის"
+Feature14,713,Text,,"Post-processing FX: Glow/Bloom, Motion Trails, Film Grain, RGB Split, Gradient Titles","პოსტ-ეფექტები: Glow, Motion Trails, ფირის მარცვალი, RGB Split და გრადიენტული სათაურები"
+Feature15,714,Text,,"Instant bilingual English (EN) and Georgian (ქარ) UI, presets, and 100% local privacy","ინგლისური (EN) და ქართული (ქარ) ინტერფეისი, პრესეტები და 100% ლოკალური კონფიდენციალურობა"
+Feature16,715,Text,,,
+Feature17,716,Text,,,
+Feature18,717,Text,,,
+Feature19,718,Text,,,
+Feature20,719,Text,,,
+MinimumHardwareReq1,800,Text,,"Windows 10 (64-bit, Build 19041) or Windows 11","Windows 10 (64-bit, Build 19041) ან Windows 11"
+MinimumHardwareReq2,801,Text,,"Dual-core 64-bit processor (x64)","ორბირთვიანი 64-ბიტიანი პროცესორი (x64)"
+MinimumHardwareReq3,802,Text,,"4 GB RAM","4 GB ოპერატიული მეხსიერება"
+MinimumHardwareReq4,803,Text,,"DirectX 11 / WebGL2 compatible graphics","DirectX 11 / WebGL2 მხარდაჭერილი გრაფიკა"
+MinimumHardwareReq5,804,Text,,,
+MinimumHardwareReq6,805,Text,,,
+MinimumHardwareReq7,806,Text,,,
+MinimumHardwareReq8,807,Text,,,
+MinimumHardwareReq9,808,Text,,,
+MinimumHardwareReq10,809,Text,,,
+MinimumHardwareReq11,810,Text,,,
+RecommendedHardwareReq1,850,Text,,"Windows 11 (64-bit)","Windows 11 (64-bit)"
+RecommendedHardwareReq2,851,Text,,"Quad-core+ 64-bit processor (Intel i5 / Ryzen 5 or better)","ოთხბირთვიანი+ 64-ბიტიანი პროცესორი (Intel i5 / Ryzen 5+)"
+RecommendedHardwareReq3,852,Text,,"8 GB RAM or more","8 GB ან მეტი ოპერატიული მეხსიერება"
+RecommendedHardwareReq4,853,Text,,"Hardware H.264 GPU encoder (NVENC / Quick Sync / VCE)","აპარატურული H.264 GPU კოდერი (NVENC / Quick Sync / VCE)"
+RecommendedHardwareReq5,854,Text,,,
+RecommendedHardwareReq6,855,Text,,,
+RecommendedHardwareReq7,856,Text,,,
+RecommendedHardwareReq8,857,Text,,,
+RecommendedHardwareReq9,858,Text,,,
+RecommendedHardwareReq10,859,Text,,,
+RecommendedHardwareReq11,860,Text,,,
+SearchTerm1,900,Text,,"audio visualizer","აუდიო ვიზუალიზატორი"
+SearchTerm2,901,Text,,"music video maker","მუსიკალური ვიდეო"
+SearchTerm3,902,Text,,"mp3 to video","mp3 ვიდეო"
+SearchTerm4,903,Text,,"spectrum","სპექტრი"
+SearchTerm5,904,Text,,"tiktok","tiktok"
+SearchTerm6,905,Text,,"4k visualizer","4k ვიზუალიზატორი"
+SearchTerm7,906,Text,,"grouvya","grouvya"

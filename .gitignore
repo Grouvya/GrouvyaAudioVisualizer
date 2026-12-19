@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.zip
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+*.pem

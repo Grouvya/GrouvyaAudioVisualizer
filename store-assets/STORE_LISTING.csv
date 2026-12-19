@@ -1,0 +1,50 @@
+﻿Field,Type,en-us,ka-ge
+Title,Text,"Audio Visualiser Video Maker","Audio Visualiser Video Maker"
+ShortDescription,Text,"Turn any MP3 or WAV into a randomized Full HD / 4K abstract audio-reactive music video with integrated AI, custom fonts, album art, synced lyrics, and social links.","გადააქციეთ ნებისმიერი MP3 ან WAV ფაილი შემთხვევით Full HD / 4K აბსტრაქტულ მუსიკალურ ვიდეოდ ინტეგრირებული AI-ით, შრიფტებით, ქავერით, ტექსტით და სოციალური ბმულებით."
+Description,Text,"Audio Visualiser Video Maker by Grouvya! turns any .mp3 or .wav track into a stunning, audio-reactive music video in seconds. Simply drop your audio file and let the built-in offline Audio AI analyze its tempo (BPM), bass energy, and mood to generate a brand-new abstract visualization every time—or click Randomize anytime to explore endless combinations.
+
+Key Features:
+- 13 Generative Visual Engines: 8 fluid 2D engines plus 5 GPU WebGL2 shaders (including 3D Audio Terrain Flyover, 3D Reflective Monolith, and a live Custom GLSL Shader Editor).
+- Integrated Offline Audio AI: Automatically analyzes BPM, energy, and bass-to-treble balance, or accepts an optional vibe prompt (with optional local Ollama support).
+- Full HD, Vertical & 4K MP4 Export: Export hardware-accelerated MP4 (H.264 + AAC) videos in 16:9 1080p, 9:16 TikTok/Reels, 1:1 Square, or 16:9 4K UHD at 30 or 60 FPS—Full Song or 15s/30s/60s Hook clips, with Intro/Outro Fades and Batch Queue export.
+- Track Info, Resizable Album Art & PC Fonts: Auto-reads MP3 ID3v2 tags, lets you resize album art (50%-180%), match colors from your cover art, and use any installed Windows PC font or .ttf/.otf file.
+- Synced Lyrics & Tap-to-Sync: Load .lrc lyric files or paste plain lyrics and stamp timestamps live while listening, then save your .lrc file.
+- Custom Backgrounds & Multi-Social Links: Place any photo or looping video behind the visualizer with Blur & Dim controls, and stack unlimited social media handles/links with vector platform icons.
+- Live Mic, System Audio & OBS Pop-Out: React live to your microphone or desktop audio and open a clean broadcast window for OBS Studio or TikTok Live Studio.
+- 100% Local & Private: Zero cloud uploads, zero tracking, and zero telemetry.","Audio Visualiser Video Maker (Grouvya!) წამებში აქცევს ნებისმიერ .mp3 ან .wav ტრეკს მუსიკაზე რეაგირებად აბსტრაქტულ ვიდეოდ. უბრალოდ ჩააგდეთ აუდიო ფაილი და ჩაშენებული ლოკალური AI ავტომატურად გააანალიზებს ტემპს (BPM), ბასსა და განწყობას, რათა ყოველ ჯერზე უნიკალური ვიზუალი შექმნას.
+
+ძირითადი შესაძლებლობები:
+- 13 გენერაციული ვიზუალური ძრავა: 8 2D სტილი + 5 GPU WebGL2 შეიდერი (მათ შორის 3D აუდიო ლანდშაფტი, 3D მონოლითი და მორგებული GLSL შეიდერის რედაქტორი).
+- ლოკალური აუდიო AI დირექტორი: ავტომატურად არჩევს სტილს მუსიკის მიხედვით ან ტექსტური მინიშნებით (არასავალდებულო Ollama-ს მხარდაჭერით).
+- Full HD, 9:16 და 4K MP4 ექსპორტი: 16:9 1080p, 9:16 TikTok/Reels, 1:1 კვადრატი და 4K UHD 30 ან 60 FPS-ში, Intro/Outro ფეიდებით და Batch ექსპორტით.
+- ტრეკის ინფო, ქავერის ზომა და PC შრიფტები: ID3 ტეგების ავტომატური წაკითხვა, ქავერის ზომის რეგულირება (50%-180%), ფერების შეხამება და Windows-ის ნებისმიერი შრიფტის გამოყენება.
+- სინქრონული ტექსტი (.lrc) და Tap-to-Sync: ატვირთეთ .lrc ფაილი ან დაასინქრონეთ ტექსტი რეალურ დროში.
+- ფონის სურათი/ვიდეო და სოციალური ბმულები: დაამატეთ ფონი Blur/Dim ეფექტებით და შეუზღუდავი რაოდენობის სოციალური ქსელის ბმულები ვექტორული იკონებით.
+- Live მიკროფონი, სისტემური აუდიო და OBS ფანჯარა: რეალურ დროში რეაქცია და სუფთა Broadcast ფანჯარა OBS Studio / TikTok Live-სთვის.
+- 100% ლოკალური და კონფიდენციალური: ნულოვანი ტელემეტრია და ღრუბლოვანი ატვირთვა."
+ReleaseNotes,Text,"Initial Microsoft Store release with 13 visual engines, 3D WebGL2 shaders, offline AI Director, 1080p/4K & 9:16 MP4 export, custom PC fonts, Tap-to-Sync lyrics, multi-account social overlays, and English/Georgian UI.","პირველი Microsoft Store ვერსია: 13 ვიზუალური ძრავა, 3D WebGL2 შეიდერები, ლოკალური AI დირექტორი, 1080p/4K და 9:16 MP4 ექსპორტი, PC შრიფტები, Tap-to-Sync ტექსტი, სოციალური ბმულები და ქართული/ინგლისური ინტერფეისი."
+ProductFeature1,Text,"13 generative audio-reactive visual engines, including 8 2D engines and 5 GPU WebGL2 shaders","13 გენერაციული აუდიო-რეაქტიული ვიზუალური ძრავა (8 2D და 5 GPU WebGL2 შეიდერი)"
+ProductFeature2,Text,"3D WebGL2 scenes (3D Audio Terrain Flyover & 3D Reflective Monolith) plus a live Custom GLSL Shader Editor","3D WebGL2 სცენები (3D ლანდშაფტი და 3D მონოლითი) + მორგებული GLSL შეიდერის რედაქტორი"
+ProductFeature3,Text,"Built-in offline Audio AI that analyzes BPM, energy, and mood to randomize visuals automatically","ჩაშენებული ლოკალური აუდიო AI, რომელიც აანალიზებს BPM-ს, ენერგიას და განწყობას"
+ProductFeature4,Text,"Optional AI vibe prompt with local Ollama support and lockable Engine, Palette, and Layout controls","AI სტილის მინიშნება (Ollama მხარდაჭერით) და სტილის/პალიტრის/განლაგების ჩაკეტვის ფუნქცია"
+ProductFeature5,Text,"Full HD (1920x1080), 9:16 Vertical (1080x1920), 1:1 Square, and 4K UHD MP4 (H.264 + AAC) export at 30/60 FPS","Full HD (1920x1080), 9:16 TikTok/Reels, 1:1 კვადრატი და 4K UHD MP4 ექსპორტი 30/60 FPS-ში"
+ProductFeature6,Text,"Export full songs or 15s, 30s, and 60s hook clips with Intro/Outro fades and Batch Queue rendering","სრული ტრეკის ან 15/30/60 წამიანი კლიპების ექსპორტი Intro/Outro ფეიდით და Batch რიგით"
+ProductFeature7,Text,"Automatic MP3 ID3v2 tag reader for Song Title, Artist Title, and embedded Album Art","MP3 ID3v2 ტეგების ავტომატური წაკითხვა (სათაური, არტისტი, ალბომის ქავერი)"
+ProductFeature8,Text,"Resizable Album Art (50%-180%), cover color extraction, and drag-and-drop overlay positioning","ქავერის ზომის რეგულირება (50%-180%), ფერების შეხამება და ეკრანზე გადაადგილება"
+ProductFeature9,Text,"Use any installed Windows PC font or upload custom .ttf, .otf, .woff, and .woff2 font files","Windows-ის ნებისმიერი შრიფტის არჩევა ან .ttf/.otf/.woff/.woff2 ფაილის ატვირთვა"
+ProductFeature10,Text,"Custom background photo or looping video support with live Blur, Dim, and beat-zoom controls","ფონის სურათის ან ვიდეოს დამატება Blur, Dim და ბიტ-ზუმის კონტროლით"
+ProductFeature11,Text,"Synced lyrics (.lrc) display with built-in Tap-to-Sync timestamping and .lrc export","სინქრონული ტექსტი (.lrc), ჩაშენებული Tap-to-Sync რედაქტორი და .lrc ექსპორტი"
+ProductFeature12,Text,"Unlimited social media handles and links with crisp vector platform icons","შეუზღუდავი სოციალური ქსელის ბმულები და სახელები ვექტორული იკონებით"
+ProductFeature13,Text,"Live Microphone and Desktop System Audio capture plus a clean Pop-Out window for OBS and TikTok Live","მიკროფონისა და სისტემური აუდიოს Live რეჟიმი + სუფთა Pop-Out ფანჯარა OBS / TikTok Live-სთვის"
+ProductFeature14,Text,"Post-processing FX (Glow/Bloom, Motion Trails, Film Grain, RGB Split on Beat, Gradient Titles)","პოსტ-ეფექტები: Glow, Motion Trails, ფირის მარცვალი, RGB Split და გრადიენტული სათაურები"
+ProductFeature15,Text,"Instant bilingual English (EN) and Georgian (ქარ) interface, saved presets, and 100% local privacy","ინგლისური (EN) და ქართული (ქარ) ინტერფეისი, პრესეტები და 100% ლოკალური კონფიდენციალურობა"
+SearchTerm1,Text,"audio visualizer","აუდიო ვიზუალიზატორი"
+SearchTerm2,Text,"music video maker","მუსიკალური ვიდეო"
+SearchTerm3,Text,"mp3 to video","mp3 ვიდეო"
+SearchTerm4,Text,"spectrum","სპექტრი"
+SearchTerm5,Text,"tiktok reels","tiktok"
+SearchTerm6,Text,"4k visualizer","4k ვიზუალიზატორი"
+SearchTerm7,Text,"grouvya","grouvya"
+CopyrightTrademarkInfo,Text,"Copyright © 2026 Grouvya!","Copyright © 2026 Grouvya!"
+SupportContactInfo,Text,"https://www.revolut.me/grouvya","https://www.revolut.me/grouvya"
+PrivacyPolicySummary,Text,"100% local offline processing. Zero telemetry, zero cloud uploads, zero tracking.","100% ლოკალური დამუშავება. ნულოვანი ტელემეტრია და თვალთვალი."

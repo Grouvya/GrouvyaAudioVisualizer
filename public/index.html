@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grouvya! Audio Visualizer — Full HD AI Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="app-logo.png" type="image/png" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar glass-panel">
+      <div class="brand-header">
+        <div class="brand-logo">
+          <img src="app-logo.png" width="36" height="36" alt="" />
+        </div>
+        <div class="brand-text">
+          <h1 data-i18n="appTitle">Grouvya! Audio Visualizer</h1>
+          <p data-i18n="appSubtitle">Full HD / 4K Abstract Video Studio</p>
+        </div>
+        <button id="langToggle" class="pill-btn" title="Switch Language" data-i18n-title="switchLanguage">EN / ქარ</button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <!-- Audio Drop Zone (Supports Multiple Files for Batch) -->
+        <section class="card glass-card">
+          <div class="card-title-row">
+            <span class="card-title" data-i18n="audioSection">Music File (MP3 / WAV)</span>
+            <div style="display:flex; gap:5px;">
+              <button id="liveAudioBtn" type="button" class="pill-btn" title="React to Live Microphone" data-i18n-title="micTitle">🎙️ Mic</button>
+              <button id="sysAudioBtn" type="button" class="pill-btn" title="Capture System / Desktop Audio" data-i18n="system" data-i18n-title="systemTitle">🔊 System</button>
+            </div>
+          </div>
+          <label id="audioDropZone" class="drop-zone" for="audioFileInput">
+            <input id="audioFileInput" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/*" multiple hidden />
+            <div class="drop-icon">🎵</div>
+            <div id="audioFileLabel" class="drop-text" data-i18n="dropAudio">
+              Drop MP3 / WAV (or multiple for Batch)
+            </div>
+            <div id="audioMetaBadge" class="meta-badge hidden"></div>
+          </label>
+          <div id="batchQueueBanner" class="batch-banner hidden">
+            <span id="batchQueueText">0 tracks queued</span>
+            <button id="runBatchBtn" type="button" class="btn btn-accent btn-sm" data-i18n="exportAll">Export All</button>
+          </div>
+        </section>
+
+        <!-- Background Picture / Video (Before Visualizer) -->
+        <section class="card glass-card">
+          <div class="card-title" data-i18n="bgSection">Background Picture / Video</div>
+          <label id="bgDropZone" class="drop-zone" for="bgFileInput" style="padding:10px; margin-bottom:10px;">
+            <input id="bgFileInput" type="file" accept="image/*,video/*" hidden />
+            <div id="bgFileLabel" class="drop-text">🖼️ Drop Background Picture / Video here, or click</div>
+          </label>
+          <div class="art-actions" style="margin-bottom:8px;">
+            <label class="btn btn-secondary btn-sm" for="bgFileInput" data-i18n="chooseBackground">Choose Picture</label>
+            <button id="clearBgBtn" type="button" class="btn btn-ghost btn-sm" data-i18n="clearImage">Clear</button>
+          </div>
+          <div class="field">
+            <div class="slider-row">
+              <span data-i18n="bgDim">BG Dim</span>
+              <span id="bgDimValue" class="mono">45%</span>
+            </div>
+            <input id="bgDimSlider" type="range" min="0" max="95" value="45" />
+          </div>
+          <div class="field">
+            <div class="slider-row">
+              <span data-i18n="bgBlur">BG Blur</span>
+              <span id="bgBlurValue" class="mono">6px</span>
+            </div>
+            <input id="bgBlurSlider" type="range" min="0" max="24" value="6" />
+          </div>
+        </section>
+
+        <!-- Track Metadata, Album Art & Lyrics -->
+        <section class="card glass-card">
+          <div class="card-title" data-i18n="metadataSection">Track Info, Cover & Lyrics</div>
+
+          <label class="field">
+            <span data-i18n="songTitle">Song Title</span>
+            <input id="songTitleInput" type="text" data-i18n-placeholder="songPlaceholder" placeholder="e.g. Midnight Horizon" />
+          </label>
+
+          <label class="field">
+            <span data-i18n="artistTitle">Artist Title</span>
+            <input id="artistTitleInput" type="text" data-i18n-placeholder="artistPlaceholder" placeholder="e.g. Grouvya!" />
+          </label>
+
+          <div class="field">
+            <span data-i18n="albumArt">Album Art</span>
+            <div class="art-row">
+              <div id="artPreviewBox" class="art-thumb">
+                <span class="art-placeholder">🖼️</span>
+                <img id="artPreviewImg" alt="Album Art" data-i18n-alt="albumArt" class="hidden" />
+              </div>
+              <div class="art-actions">
+                <label class="btn btn-secondary btn-sm" for="artFileInput" data-i18n="chooseImage">Upload Cover</label>
+                <input id="artFileInput" type="file" accept="image/*" hidden />
+                <button id="matchArtColorsBtn" type="button" class="btn btn-secondary btn-sm" title="Extract Palette from Cover" data-i18n="matchColors" data-i18n-title="matchColorsTitle">🎨 Match</button>
+                <button id="clearArtBtn" type="button" class="btn btn-ghost btn-sm" data-i18n="clearImage">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="slider-row">
+              <span data-i18n="artSizeLabel">Album Art Size</span>
+              <span id="artSizeValue" class="mono">100%</span>
+            </div>
+            <input id="artSizeSlider" type="range" min="50" max="180" value="100" />
+          </div>
+
+          <div class="field">
+            <span data-i18n="fontLabel">Title Font (PC / Custom)</span>
+            <select id="fontSelect">
+              <option value="" data-i18n="defaultFont">Default (Segoe UI)</option>
+            </select>
+            <div class="art-actions" style="margin-top:4px;">
+              <label class="btn btn-secondary btn-sm" for="fontFileInput" data-i18n="uploadFontBtn">Upload Font (.ttf / .otf)</label>
+              <input id="fontFileInput" type="file" accept=".ttf,.otf,.woff,.woff2" hidden />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="slider-row">
+              <span data-i18n="lyricsSection">Synced Lyrics (.lrc)</span>
+              <span id="lyricsCountBadge" class="mono">0 lines</span>
+            </div>
+            <div class="art-actions">
+              <label class="btn btn-secondary btn-sm" for="lrcFileInput" data-i18n="loadLrc">Load .lrc</label>
+              <input id="lrcFileInput" type="file" accept=".lrc,.txt" hidden />
+              <button id="tapSyncBtn" type="button" class="btn btn-secondary btn-sm" data-i18n="tapSync">Tap-to-Sync</button>
+              <button id="clearLrcBtn" type="button" class="btn btn-ghost btn-sm" data-i18n="clearImage">Clear</button>
+            </div>
+            <div id="tapSyncPanel" class="hidden" style="margin-top:8px; display:flex; flex-direction:column; gap:6px;">
+              <textarea id="pasteLyricsInput" rows="3" placeholder="Paste plain lyrics (one line per caption)..." data-i18n-placeholder="pasteLyrics" style="width:100%; background:rgba(8,11,18,0.72); color:#fff; border:1px solid var(--border-light); border-radius:8px; padding:6px 8px; font-size:12px; resize:vertical;"></textarea>
+              <div style="display:flex; gap:6px;">
+                <button id="stampLyricBtn" type="button" class="btn btn-accent btn-sm" style="flex:1;" data-i18n="stampLine">⏱️ Stamp Line</button>
+                <button id="saveLrcBtn" type="button" class="btn btn-secondary btn-sm" data-i18n="saveLrc">💾 Save .lrc</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="slider-row">
+              <span data-i18n="socialSection">Social Media Accounts (Handles / Links)</span>
+              <button id="resetOverlayPosBtn" type="button" class="btn btn-ghost btn-sm" title="Reset Dragged Overlay Position" data-i18n="resetPos" data-i18n-title="resetPosTitle">Reset Pos</button>
+            </div>
+            <div class="preset-row" style="margin-bottom:6px;">
+              <select id="socialPlatformSelect" style="width:110px;">
+                <option value="tiktok">TikTok</option>
+                <option value="youtube">YouTube</option>
+                <option value="spotify">Spotify</option>
+                <option value="instagram">Instagram</option>
+                <option value="soundcloud">SoundCloud</option>
+                <option value="apple">Apple Music</option>
+                <option value="x">X / Twitter</option>
+                <option value="twitch">Twitch</option>
+                <option value="link" data-i18n="webLink">Link / Web</option>
+              </select>
+              <input id="socialHandleInput" type="text" placeholder="@handle or link..." data-i18n-placeholder="socialPlaceholder" />
+              <button id="addSocialBtn" type="button" class="btn btn-accent btn-sm" data-i18n="add">+ Add</button>
+            </div>
+            <div class="preset-row" style="margin-bottom:6px;">
+              <span style="font-size:11px; color:var(--text-muted); white-space:nowrap;" data-i18n="corner">Corner:</span>
+              <select id="socialPosSelect">
+                <option value="top-left" selected data-i18n="topLeft">Top-Left</option>
+                <option value="top-right" data-i18n="topRight">Top-Right</option>
+                <option value="bottom-right" data-i18n="bottomRight">Bottom-Right</option>
+              </select>
+            </div>
+            <div id="socialAccountsList" class="social-list"></div>
+          </div>
+        </section>
+
+        <!-- Abstract Visuals & Integrated AI Randomizer -->
+        <section class="card glass-card">
+          <div class="card-title-row">
+            <span class="card-title" data-i18n="visualsSection">Abstract Visuals</span>
+            <span id="seedBadge" class="seed-pill">SEED #00000000</span>
+          </div>
+
+          <label class="field">
+            <span data-i18n="aiPromptLabel">AI Vibe Prompt (Optional)</span>
+            <input id="aiPromptInput" type="text" data-i18n-placeholder="aiPromptPlaceholder" placeholder="e.g. cyberpunk neon, calm ocean..." />
+          </label>
+
+          <button id="aiRandomizeBtn" type="button" class="btn btn-primary btn-full">
+            <span>🤖</span>
+            <span data-i18n="aiRandomizeBtn">AI Smart Randomize</span>
+          </button>
+
+          <div id="aiStatusPill" class="ai-status-pill hidden"></div>
+
+          <div style="display:flex; gap:6px; margin-bottom:10px;">
+            <button id="prevVizBtn" type="button" class="btn btn-ghost btn-sm" disabled title="Previous Visual" data-i18n-title="previousVisual">◀</button>
+            <button id="randomizeBtn" type="button" class="btn btn-secondary" style="flex:1;">
+              <span>🎲</span>
+              <span data-i18n="randomizeBtn">Randomize Visuals</span>
+            </button>
+            <button id="nextVizBtn" type="button" class="btn btn-ghost btn-sm" disabled title="Next Visual" data-i18n-title="nextVisual">▶</button>
+          </div>
+
+          <label class="field">
+            <div class="slider-row">
+              <span data-i18n="engineLabel">Visual Engine</span>
+              <label class="lock-toggle"><input id="lockEngineChk" type="checkbox" /> 🔒</label>
+            </div>
+            <select id="engineSelect"></select>
+          </label>
+
+          <label class="field">
+            <div class="slider-row">
+              <span data-i18n="layoutLabel">Overlay Layout</span>
+              <label class="lock-toggle"><input id="lockLayoutChk" type="checkbox" /> 🔒</label>
+            </div>
+            <select id="layoutSelect"></select>
+          </label>
+
+          <div class="field">
+            <div class="slider-row">
+              <span data-i18n="paletteLabel">Generated Palette</span>
+              <label class="lock-toggle"><input id="lockPaletteChk" type="checkbox" /> 🔒</label>
+            </div>
+            <div id="paletteSwatches" class="swatch-row"></div>
+          </div>
+
+          <div class="field">
+            <div class="slider-row">
+              <span data-i18n="reactivityLabel">Music Reactivity</span>
+              <span id="reactivityValue" class="mono">150%</span>
+            </div>
+            <input id="reactivitySlider" type="range" min="80" max="250" value="150" />
+          </div>
+
+          <label class="field">
+            <span data-i18n="spectrumLabel">Spectrum Overlay</span>
+            <select id="spectrumSelect">
+              <option value="bars" selected data-i18n="floorBars">Floor Bars</option>
+              <option value="ring" data-i18n="circularRing">Circular Ring</option>
+              <option value="mirror" data-i18n="mirrorWave">Dual-Mirror Waveform</option>
+              <option value="off" data-i18n="off">Off</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-i18n="evolveLabel">Auto-Evolve Scenes</span>
+            <select id="evolveSelect">
+              <option value="off" selected data-i18n="singleScene">Off (Single Scene)</option>
+              <option value="8s" data-i18n="every8">Every 8 Seconds</option>
+              <option value="16s" data-i18n="every16">Every 16 Seconds</option>
+              <option value="drop" data-i18n="onBeatDrop">On Heavy Beat Drop</option>
+            </select>
+          </label>
+        </section>
+
+        <!-- Post-Processing FX -->
+        <section class="card glass-card">
+          <div class="card-title" data-i18n="fxSection">Post-Processing FX</div>
+          <div class="field">
+            <div class="slider-row">
+              <span data-i18n="glow">Glow / Bloom</span>
+              <span id="fxGlowValue" class="mono">100%</span>
+            </div>
+            <input id="fxGlowSlider" type="range" min="0" max="200" value="100" />
+          </div>
+          <div class="field">
+            <div class="slider-row">
+              <span data-i18n="trails">Motion Trails</span>
+              <span id="fxTrailValue" class="mono">0%</span>
+            </div>
+            <input id="fxTrailSlider" type="range" min="0" max="80" value="0" />
+          </div>
+          <div class="field">
+            <div class="slider-row">
+              <span data-i18n="grain">Film Grain</span>
+              <span id="fxGrainValue" class="mono">0%</span>
+            </div>
+            <input id="fxGrainSlider" type="range" min="0" max="100" value="0" />
+          </div>
+          <div class="field">
+            <div class="slider-row">
+              <span data-i18n="rgbSplit">RGB Split on Beat</span>
+              <span id="fxRgbValue" class="mono">0%</span>
+            </div>
+            <input id="fxRgbSlider" type="range" min="0" max="100" value="0" />
+          </div>
+          <div style="display:flex; gap:14px; margin-top:4px; flex-wrap:wrap;">
+            <label class="lock-toggle">
+              <input id="titleBounceChk" type="checkbox" checked />
+              <span data-i18n="titleBounce">Title Beat-Bounce</span>
+            </label>
+            <label class="lock-toggle">
+              <input id="gradientTextChk" type="checkbox" />
+              <span data-i18n="gradientTitles">Gradient Titles</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Custom GLSL Shader Editor -->
+        <section class="card glass-card">
+          <div class="card-title-row">
+            <span class="card-title" data-i18n="shaderSection">Custom GLSL Shader</span>
+            <button id="toggleShaderEditorBtn" type="button" class="btn btn-ghost btn-sm" data-i18n="edit">Edit</button>
+          </div>
+          <div id="shaderEditorPanel" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
+            <textarea id="customShaderInput" rows="7" class="mono" style="width:100%; background:rgba(8,11,18,0.85); color:#a5f3fc; border:1px solid var(--border-light); border-radius:8px; padding:8px; font-size:11px; resize:vertical;">#version 300 es
+precision highp float;
+in vec2 v_uv;
+out vec4 outColor;
+uniform float u_time, u_bass, u_mid, u_high, u_beat;
+uniform vec2 u_res;
+uniform vec3 u_c1, u_c2, u_c3;
+void main() {
+  vec2 uv = (v_uv - 0.5) * vec2(u_res.x / u_res.y, 1.0);
+  float d = length(uv);
+  float ring = abs(sin(d * 14.0 - u_time * 3.0 - u_bass * 4.0));
+  vec3 col = mix(u_c1, u_c3, smoothstep(0.4, 0.0, ring)) * (0.6 + u_beat * 0.8);
+  outColor = vec4(col, 1.0);
+}</textarea>
+            <button id="compileShaderBtn" type="button" class="btn btn-accent btn-sm" data-i18n="compileShader">⚡ Compile &amp; Apply Shader</button>
+            <div id="shaderStatusText" style="font-size:11px; color:var(--text-muted);"></div>
+          </div>
+        </section>
+
+        <!-- Saved Presets -->
+        <section class="card glass-card">
+          <div class="card-title" data-i18n="presetsSection">Presets</div>
+          <div class="preset-row">
+            <input id="presetNameInput" type="text" placeholder="Preset name..." data-i18n-placeholder="presetPlaceholder" />
+            <button id="savePresetBtn" type="button" class="btn btn-secondary btn-sm" data-i18n="save">Save</button>
+          </div>
+          <div class="preset-row" style="margin-top:8px;">
+            <select id="presetSelect">
+              <option value="">-- Select Preset --</option>
+            </select>
+            <button id="deletePresetBtn" type="button" class="btn btn-ghost btn-sm" title="Delete preset" data-i18n-title="deletePreset">🗑️</button>
+          </div>
+          <div class="art-actions" style="margin-top:8px;">
+            <button id="exportProjectBtn" type="button" class="btn btn-secondary btn-sm" data-i18n="saveProject">💾 Save Project (.json)</button>
+            <label class="btn btn-secondary btn-sm" for="importProjectInput" data-i18n="loadProject">📂 Load Project</label>
+            <input id="importProjectInput" type="file" accept=".json" hidden />
+          </div>
+        </section>
+
+        <!-- Appearance (Grouvya! Design System) -->
+        <section class="card glass-card">
+          <div class="card-title" data-i18n="appearanceSection">Appearance</div>
+          <div class="field">
+            <div class="slider-row">
+              <span data-i18n="glassOpacity">Glass Opacity</span>
+              <span id="opacityValue" class="mono">62%</span>
+            </div>
+            <input id="opacitySlider" type="range" min="45" max="100" value="62" />
+          </div>
+          <div class="field">
+            <span data-i18n="accentColor">Accent</span>
+            <div class="accent-dots" id="accentDots">
+              <button class="dot active" data-color="#60CDFF" title="SkyBlue" style="background:#60CDFF"></button>
+              <button class="dot" data-color="#22D3EE" title="AeroCyan" style="background:#22D3EE"></button>
+              <button class="dot" data-color="#34D399" title="Emerald" style="background:#34D399"></button>
+              <button class="dot" data-color="#A78BFA" title="Violet" style="background:#A78BFA"></button>
+              <button class="dot" data-color="#FBBF24" title="Amber" style="background:#FBBF24"></button>
+              <button class="dot" data-color="#FB7185" title="Rose" style="background:#FB7185"></button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Mandatory Grouvya! Footer -->
+      <footer class="brand-footer">
+        <span data-i18n="credits">created with &lt;3 by Grouvya!</span>
+        <div class="footer-links">
+          <a href="https://grouvya.site" target="_blank" rel="noopener noreferrer" class="support-link">grouvya.site</a>
+          <a href="https://www.revolut.me/grouvya" target="_blank" rel="noopener noreferrer" class="support-link" data-i18n="support">Revolut.Me</a>
+        </div>
+      </footer>
+    </aside>
+
+    <!-- Main Stage -->
+    <main class="stage">
+      <header class="stage-topbar glass-panel">
+        <div class="transport-group">
+          <button id="playPauseBtn" type="button" class="btn btn-icon" disabled title="Play / Pause (Space)" data-i18n-title="playPauseTitle">
+            <span id="playIcon">▶</span>
+          </button>
+          <span id="timeCurrent" class="mono timecode">00:00</span>
+          <div class="waveform-wrap">
+            <canvas id="waveformCanvas" width="600" height="32"></canvas>
+            <input id="seekSlider" type="range" min="0" max="1000" value="0" disabled class="seek-bar" />
+          </div>
+          <span id="timeTotal" class="mono timecode">00:00</span>
+        </div>
+
+        <div class="export-group">
+          <select id="resSelect" class="fps-select" title="Resolution & Aspect Ratio" data-i18n-title="resolutionTitle">
+            <option value="1920x1080" selected>16:9 • 1080p</option>
+            <option value="1080x1920">9:16 • TikTok/Reels</option>
+            <option value="1080x1080" data-i18n="square">1:1 • Square</option>
+            <option value="3840x2160">16:9 • 4K UHD</option>
+          </select>
+          <select id="clipSelect" class="fps-select" title="Export Length" data-i18n-title="clipTitle">
+            <option value="full" selected data-i18n="fullSong">Full Song</option>
+            <option value="15" data-i18n="hook15">15s Hook</option>
+            <option value="30" data-i18n="hook30">30s Hook</option>
+            <option value="60" data-i18n="hook60">60s Hook</option>
+          </select>
+          <select id="fadeSelect" class="fps-select" title="Intro / Outro Fade" data-i18n-title="fadeTitle">
+            <option value="0" selected data-i18n="noFade">No Fade</option>
+            <option value="1" data-i18n="fade1">1s Fade</option>
+            <option value="2" data-i18n="fade2">2s Fade</option>
+            <option value="3" data-i18n="fade3">3s Fade</option>
+          </select>
+          <select id="fpsSelect" class="fps-select" title="Export Frame Rate" data-i18n-title="fpsTitle">
+            <option value="30">30 FPS</option>
+            <option value="60" selected>60 FPS</option>
+          </select>
+          <select id="qualitySelect" class="fps-select" title="Video Bitrate Quality" data-i18n-title="qualityTitle">
+            <option value="10" data-i18n="qualitySocial">Social (10M)</option>
+            <option value="20" selected data-i18n="qualityHigh">High (20M)</option>
+            <option value="45" data-i18n="qualityMaster">Master (45M)</option>
+          </select>
+          <button id="snapshotBtn" type="button" class="btn btn-secondary btn-sm" title="Save Current Frame as PNG" data-i18n-title="snapshotTitle">📸 PNG</button>
+          <button id="popoutBtn" type="button" class="btn btn-secondary btn-sm" title="Open Clean Output Window for OBS / TikTok Live" data-i18n="popout" data-i18n-title="popoutTitle">📺 Pop-Out</button>
+          <button id="exportBtn" type="button" class="btn btn-accent" disabled>
+            <span>🎬</span>
+            <span data-i18n="exportBtn">Export MP4</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Export Progress Banner -->
+      <div id="exportProgressBar" class="export-banner glass-panel hidden">
+        <div class="export-info">
+          <span id="exportStatusText" data-i18n="exporting">Rendering Video...</span>
+          <span id="exportPercentText" class="mono">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="exportProgressFill" class="progress-fill"></div>
+        </div>
+        <button id="cancelExportBtn" type="button" class="btn btn-ghost btn-sm" data-i18n="cancelExport">Cancel</button>
+      </div>
+
+      <!-- Dynamic Aspect Ratio Canvas Container -->
+      <div class="canvas-viewport">
+        <div id="canvasFrame" class="canvas-frame">
+          <canvas id="visualizerCanvas" width="1920" height="1080"></canvas>
+          <div id="emptyStateOverlay" class="empty-overlay">
+            <div class="empty-card glass-panel">
+              <div class="empty-emoji">✨</div>
+              <p data-i18n="noTrackHint">Insert an MP3 or WAV file to generate a random Full HD audio visualizer</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

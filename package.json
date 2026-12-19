@@ -1,0 +1,61 @@
+{
+  "name": "grouvyaaudiovisualizer",
+  "version": "1.0.2",
+  "description": "Full HD / 4K AI-powered abstract audio visualizer and MP4 studio. created with <3 by Grouvya!",
+  "homepage": "https://grouvya.site",
+  "author": {
+    "name": "Grouvya!",
+    "email": "hello@grouvya.site"
+  },
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "web": "node server.js",
+    "test": "node --test test/unit.test.mjs",
+    "build": "electron-builder --win nsis portable",
+    "build:rpm": "electron-builder --linux rpm"
+  },
+  "build": {
+    "appId": "com.grouvya.audiovisualizer",
+    "productName": "Grouvya! Audio Visualizer",
+    "copyright": "Copyright © 2026 Grouvya!",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "public/**/*",
+      "assets/**/*",
+      "node_modules/mp4-muxer/build/mp4-muxer.mjs",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "linux": {
+      "icon": "assets/icon.png",
+      "category": "AudioVideo",
+      "maintainer": "Grouvya! <hello@grouvya.site>",
+      "synopsis": "Full HD / 4K AI Audio Visualiser Video Maker",
+      "target": [
+        "rpm"
+      ]
+    },
+    "rpm": {
+      "packageName": "grouvya-audio-visualizer"
+    }
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "mp4-muxer": "^5.2.2"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}
