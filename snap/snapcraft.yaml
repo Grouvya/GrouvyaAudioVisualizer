@@ -1,0 +1,63 @@
+name: grouvyaaudiovisualizer
+title: Grouvya! Audio Visualizer
+summary: Audio-reactive visualizer and music video studio
+description: |
+  Create audio-reactive visuals and music videos with customizable scenes,
+  artwork, lyrics, social overlays, and video export.
+website: https://grouvya.site
+contact: mailto:hello@grouvya.site
+source-code: https://github.com/Grouvya/GrouvyaAudioVisualizer
+issues: https://github.com/Grouvya/GrouvyaAudioVisualizer/issues
+icon: assets/icon.png
+base: core24
+adopt-info: app
+grade: stable
+confinement: strict
+platforms:
+  amd64:
+
+apps:
+  grouvyaaudiovisualizer:
+    command: bin/launcher
+    desktop: usr/share/applications/grouvyaaudiovisualizer.desktop
+    extensions: [gnome]
+    environment:
+      TMPDIR: $XDG_RUNTIME_DIR
+    plugs:
+      - audio-playback
+      - audio-record
+      - browser-support
+      - home
+      - network
+      - network-bind
+      - opengl
+      - removable-media
+
+parts:
+  app:
+    plugin: nil
+    source: .
+    build-snaps:
+      - node/22/stable
+    stage-packages:
+      - libasound2t64
+      - libatk-bridge2.0-0t64
+      - libcups2t64
+      - libgbm1
+      - libnspr4
+      - libnss3
+      - libsecret-1-0
+      - libx11-xcb1
+      - libxss1
+    override-build: |
+      set -eu
+      npm ci
+      ./node_modules/.bin/electron-builder --linux dir --x64 --publish never
+      craftctl set version="$(node -p "require('./package.json').version")"
+      cp -a dist/linux-unpacked/. "$CRAFT_PART_INSTALL/"
+      rm -f "$CRAFT_PART_INSTALL/chrome-sandbox"
+      install -Dm644 snap/gui/grouvyaaudiovisualizer.desktop "$CRAFT_PART_INSTALL/usr/share/applications/grouvyaaudiovisualizer.desktop"
+      install -Dm644 assets/icon.png "$CRAFT_PART_INSTALL/usr/share/icons/hicolor/512x512/apps/grouvyaaudiovisualizer.png"
+      install -d "$CRAFT_PART_INSTALL/bin"
+      printf '%s\n' '#!/bin/sh' 'exec "$SNAP/grouvyaaudiovisualizer" --no-sandbox "$@"' > "$CRAFT_PART_INSTALL/bin/launcher"
+      chmod 755 "$CRAFT_PART_INSTALL/bin/launcher"
